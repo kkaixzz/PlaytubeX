@@ -53,7 +53,13 @@ TEST_CASE("the app opens on Home with four tabs and the settings' gear beside th
     for (const char* tab : {"Home", "Search", "Subscriptions", "Library"}) {
         CHECK_MESSAGE(shows(*shell.application, tab), tab);
     }
-    CHECK_FALSE(shows(*shell.application, "Settings"));  // no text tab any more
+    auto* bar = findView<app::NavBar>(shell.application->root());
+    REQUIRE(bar != nullptr);
+    std::vector<std::string> inBar;
+    texts(*bar, inBar);
+    for (const std::string& text : inBar) {
+        CHECK(text != "Settings");  // no text tab in the bar: the gear there, a tile on Home
+    }
     pressAnywhere(shell, "Library");
     shell.frames(5);
     CHECK(shell.application->depth() == 1);

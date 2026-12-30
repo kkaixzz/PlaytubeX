@@ -5,6 +5,9 @@ wait 20
 screenshot home
 press Down
 wait 10
+screenshot home_menu
+press Down
+wait 10
 screenshot home_focus
 press Up
 press Up

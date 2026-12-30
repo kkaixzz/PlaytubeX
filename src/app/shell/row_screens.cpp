@@ -5,6 +5,7 @@
 
 #include "app/shell/cards.hpp"
 #include "app/shell/chrome.hpp"
+#include "app/shell/home_menu.hpp"
 #include "app/shell/nav_bar.hpp"
 #include "app/shell/screen.hpp"
 #include "app/shell/screens.hpp"
@@ -46,6 +47,8 @@ public:
 
 protected:
     virtual void addRows() = 0;
+    // Above the first row, from addRows(): not a row of videos (Home's menu).
+    void addIntro(std::unique_ptr<ui::View> intro) { scroll_->setIntro(rows_->addChild(std::move(intro))); }
     void addRow(const std::string& title, First first, Fetch more) {
         auto* list = addVideoRow(*rows_, title);
         Row row;
@@ -229,6 +232,7 @@ private:
     void addRows() override {
         const bool signedIn = session_.account().signedIn();
         bool firstTopic = true;
+        addIntro(makeHomeMenu(session_));  // every section by name, above the videos
         for (const HomeRow& row : homeRows(session_)) {
             switch (row.kind) {
             case HomeRowKind::ForYou:

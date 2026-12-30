@@ -95,7 +95,10 @@ std::vector<std::string> titlesOf(Shell& shell, const std::vector<std::string>& 
     REQUIRE(bar != nullptr);
     std::vector<std::string> tabs;
     texts(*bar, tabs);
-    all.erase(all.begin(), all.begin() + static_cast<std::ptrdiff_t>(tabs.size()));  // the bar comes first
+    ui::View* menu = anyNamed(shell.application->root(), "home menu");
+    REQUIRE(menu != nullptr);
+    texts(*menu, tabs);  // the menu names sections too
+    all.erase(all.begin(), all.begin() + static_cast<std::ptrdiff_t>(tabs.size()));  // bar and menu come first
     std::vector<std::string> found;
     for (const std::string& text : all) {
         if (std::find(wanted.begin(), wanted.end(), text) != wanted.end()) {
@@ -265,6 +268,8 @@ TEST_CASE("Up from the content lands on the current tab, not on the last tab vis
     auto* card = findView<app::VideoCard>(shell.application->root());
     REQUIRE(card != nullptr);
     REQUIRE(shell.application->focus().focus(card));
+    shell.press(Action::Up);  // first Home's menu, above the videos
+    CHECK(shell.application->focus().focused()->name == "home tile");
     shell.press(Action::Up);
     CHECK(shell.application->focus().focused() == bar->currentTab());
 }
