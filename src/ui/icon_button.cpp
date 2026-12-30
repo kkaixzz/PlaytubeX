@@ -517,6 +517,13 @@ void drawIconShape(NVGcontext* vg, Icon icon, float size, float strokePx, Color 
         nvgStrokeColor(vg, nvgColor(color));
         nvgStroke(vg);
         break;
+    case Icon::Search:
+        nvgBeginPath(vg);
+        nvgCircle(vg, 10.5f, 10.5f, 6.5f);
+        line(vg, 15.5f, 15.5f, 20.5f, 20.5f);
+        nvgStrokeColor(vg, nvgColor(color));
+        nvgStroke(vg);
+        break;
     }
     nvgRestore(vg);
 }

@@ -93,7 +93,7 @@ void VScroll::onDescendantFocused(View* view) {
             for (const auto& sibling : container->children()) {
                 if (sibling->visible && sibling.get() != header_ && sibling->focusEntry() != nullptr) {
                     ++focusableRows;
-                    if (sibling.get() != child && sibling->frame.y < child->frame.y) {
+                    if (sibling.get() != child && sibling.get() != intro_ && sibling->frame.y < child->frame.y) {
                         focusableAbove = true;
                     }
                 }

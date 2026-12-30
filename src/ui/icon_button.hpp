@@ -39,6 +39,7 @@ enum class Icon {
     Person,       // head and shoulders
     Info,         // an i in a circle
     Grid,         // four squares (everything of a row on one page)
+    Search,       // a magnifying glass (Home's menu)
 };
 
 // Draws `icon` (a 24-unit line icon) scaled into a `size` square at the current origin, its lines `strokePx` wide.
