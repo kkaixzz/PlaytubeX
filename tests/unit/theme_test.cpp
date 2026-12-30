@@ -7,6 +7,7 @@
 #include "app/settings.hpp"
 #include "ui/animation.hpp"
 #include "ui/halo.hpp"
+#include "ui/i18n.hpp"
 #include "ui/theme.hpp"
 
 using namespace playtube::ui;
@@ -24,7 +25,7 @@ struct AccentGuard {
 
 TEST_CASE("the accent palette: white first and by default, then YouTube red; dark text on the light accents") {
     const auto& palette = accentPalette();
-    REQUIRE(palette.size() == 6);
+    REQUIRE(palette.size() == 7);
     CHECK(std::string(palette[0].id) == "white");
     CHECK(same(palette[0].accent, Color{0xFF, 0xFF, 0xFF, 0xFF}));
     CHECK(palette[0].onAccent.r < 0x20);  // dark text on white
@@ -34,9 +35,18 @@ TEST_CASE("the accent palette: white first and by default, then YouTube red; dar
     CHECK(std::string(palette[2].id) == "playstation");
     CHECK(std::string(palette[3].id) == "light");
     CHECK(palette[3].onAccent.r < 0x40);  // dark text on the light gold
+    CHECK(std::string(palette[6].id) == "aurora");
+    CHECK(palette[6].onAccent.r < 0x20);  // dark text on the icy blue
     CHECK(same(theme().accent, palette[0].accent));
     CHECK(same(theme().focusRing, palette[0].accent));
     CHECK(playtube::app::Settings{}.accent == "white");
+}
+
+TEST_CASE("the aurora accent has a name without a string file entry, and a string file may replace it") {
+    Translator translator;
+    CHECK(translator.tr("settings.accent.aurora") == "Aurora");
+    translator.loadStrings("{\"settings.accent.aurora\": \"Northern lights\"}", "{}", "");
+    CHECK(translator.tr("settings.accent.aurora") == "Northern lights");
 }
 
 TEST_CASE("applying an accent changes the theme and its generation") {

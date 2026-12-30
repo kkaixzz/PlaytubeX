@@ -128,6 +128,11 @@ const std::string* Translator::find(std::string_view key) const {
     if (auto it = english_.find(key); it != english_.end()) {
         return &it->second;
     }
+    // Playtube X's accent: a proper name, the same in every language. A string file entry, if added, wins.
+    static const std::string aurora = "Aurora";
+    if (key == "settings.accent.aurora") {
+        return &aurora;
+    }
     return nullptr;
 }
 
