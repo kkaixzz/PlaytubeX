@@ -12,8 +12,9 @@
 
 namespace playtube::app {
 
-// Where Playtube's releases are published (GitHub's API for the latest one).
-constexpr const char* kLatestReleaseUrl = "https://api.github.com/repos/LowganDev/PlaytubePS4/releases/latest";
+// Where Playtube X's releases are published (GitHub's API for the latest one). Not upstream Playtube's: its
+// package has the same title ID and would replace this fork.
+constexpr const char* kLatestReleaseUrl = "https://api.github.com/repos/kkaixzz/PlaytubeX/releases/latest";
 
 // The newest published version and its PS4 package.
 struct Release {
