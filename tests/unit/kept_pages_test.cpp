@@ -62,11 +62,11 @@ TEST_CASE("kept: the home opened again within 10 minutes asks YouTube nothing") 
     open(shell, app::Tab::Home);
     const std::size_t first = asked(shell);
     REQUIRE(first > 0);
-    CHECK(shows(*shell.application, "For you"));
+    CHECK(shows(*shell.application, "Recommended for you"));
     later(shell, 599);
     open(shell, app::Tab::Home);
     CHECK(asked(shell) == first);
-    CHECK(shows(*shell.application, "For you"));
+    CHECK(shows(*shell.application, "Recommended for you"));
 }
 
 TEST_CASE("kept: after 10 minutes the home asks again") {
@@ -90,7 +90,7 @@ TEST_CASE("kept: back from a video after 10 minutes, the home loads again") {
     shell.press(Action::Back);
     shell.frames(10);
     CHECK(asked(shell) > first);
-    CHECK(shows(*shell.application, "For you"));
+    CHECK(shows(*shell.application, "Recommended for you"));
 }
 
 TEST_CASE("kept: back from a video within 10 minutes, the home asks nothing") {
@@ -125,10 +125,10 @@ TEST_CASE("kept: a sign-out drops what was kept") {
     Shell shell;
     signIn(shell);
     open(shell, app::Tab::Home);
-    REQUIRE(shows(*shell.application, "For you"));
+    REQUIRE(shows(*shell.application, "Recommended for you"));
     shell.session.account().forget();
     open(shell, app::Tab::Home);
-    CHECK_FALSE(shows(*shell.application, "For you"));
+    CHECK_FALSE(shows(*shell.application, "Recommended for you"));
     CHECK_FALSE(shell.session.keptPage("home/forYou").has_value());
     CHECK(shows(*shell.application, "Music"));  // the topics, signed out
 }

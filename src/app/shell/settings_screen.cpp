@@ -219,7 +219,7 @@ public:
         auto* scroll = add<ui::VScroll>();
         scroll->policy = ui::VScroll::Policy::Nearest;
         auto content = std::make_unique<ui::Box>(ui::Axis::Column);
-        content->padding = pagePadding();
+        content->padding = page_ == SettingsPage::Cards ? tabPadding() : pagePadding();
         content->gap = ui::theme().spacingM;
         ui::Box& column = *content;
         if (page_ == SettingsPage::Cards) {
@@ -256,6 +256,9 @@ public:
         }
         refreshUpdate();
         scroll->setContent(std::move(content));
+        if (page_ == SettingsPage::Cards) {
+            addSidebar(*this, *scroll, session_, Tab::Settings);
+        }
     }
 
     // a download this page started stops with it (its token): the others must not wait for it
@@ -324,8 +327,6 @@ private:
 
     // the tab: the bar, the update banner while a newer Playtube is published, the six cards in two rows of three
     void buildCards(ui::Box& column) {
-        column.add<NavBar>(session_, Tab::Settings);
-        bindTabKeys(*this, session_, Tab::Settings);
         banner_ = column.add<UpdateBanner>([this] { pressUpdate(); });
         banner_->margin = {ui::theme().spacingS, 0, 0, 0};
         column.add<ui::Label>(ui::tr("shell.tab.settings"), ui::FontStyle{ui::theme().fontLogo, ui::FontWeight::Bold});

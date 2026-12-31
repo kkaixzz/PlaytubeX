@@ -16,14 +16,18 @@ namespace playtube::app {
 
 // The screen of a tab of the navigation bar (it replaces the whole stack).
 std::unique_ptr<ui::Screen> makeTab(AppSession& session, Tab tab);
-// Accueil: the signed-in feeds, then a row per home topic.
+// Accueil: the recommendations, a row of Shorts and more videos (signed in), then the other rows and topics.
 std::unique_ptr<ui::Screen> makeHome(AppSession& session);
+// Shorts: a row of Shorts per home topic; ✕ opens the upright player.
+std::unique_ptr<ui::Screen> makeShorts(AppSession& session);
+// Music: rows of music videos.
+std::unique_ptr<ui::Screen> makeMusic(AppSession& session);
 // Recherche: the field, recent searches, results with more pages; a pasted link plays the video.
 std::unique_ptr<ui::Screen> makeSearch(AppSession& session);
 
 // Abonnements: a row of the subscribed channels (signed out, those followed on the console), then their videos.
 std::unique_ptr<ui::Screen> makeSubscriptions(AppSession& session);
-// Bibliothèque: history and "watch later" (signed in).
+// Bibliothèque: watch later, liked videos, history and the playlists.
 std::unique_ptr<ui::Screen> makeLibrary(AppSession& session);
 // Téléchargements: the videos kept on the console, with how far each got.
 std::unique_ptr<ui::Screen> makeDownloads(AppSession& session);
@@ -95,7 +99,7 @@ enum class SettingsPage { Cards, Display, Playback, HomeVideos, SponsorBlock, Ac
 std::unique_ptr<ui::Screen> makeSettingsPage(AppSession& session, SettingsPage page);
 // A category card's name: its style, and the width it has on its card (two lines at most).
 ui::FontStyle categoryNameStyle();
-constexpr float kCategoryNameWidth = 512;
+constexpr float kCategoryNameWidth = 430;  // three cards across beside the sidebar
 // The SponsorBlock categories to skip (pushed from the settings).
 std::unique_ptr<ui::Screen> makeSponsorCategories(AppSession& session);
 // The home topics: add, remove, reorder (pushed from the settings).

@@ -37,11 +37,10 @@ public:
         column_ = add<ui::Box>(ui::Axis::Column);
         column_->width = ui::SizeSpec::fill();
         column_->height = ui::SizeSpec::fill();
-        column_->padding = pagePadding();
+        column_->padding = tabPadding();
         column_->padding.bottom = 0;
         column_->gap = ui::theme().spacingL;
-        column_->add<NavBar>(session_, Tab::Search);
-        bindTabKeys(*this, session_, Tab::Search);
+        addSidebar(*this, *column_, session_, Tab::Search);
         platform::TextInputRequest request;
         request.title = ui::tr("shell.search.title");
         request.maxLength = 200;

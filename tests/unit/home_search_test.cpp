@@ -7,6 +7,7 @@
 #include <vector>
 
 #include "app/shell/cards.hpp"
+#include "app/shell/nav_bar.hpp"
 #include "app/shell/screens.hpp"
 #include "app/shell/screensaver.hpp"
 #include "app/shell/video_pages.hpp"
@@ -53,16 +54,35 @@ int cards(Shell& shell) {
     return count;
 }
 
+// the texts shown, the sidebar's left out (it names sections too)
+void contentTexts(const ui::View& view, std::vector<std::string>& out) {
+    if (!view.visible || dynamic_cast<const app::NavBar*>(&view) != nullptr) {
+        return;
+    }
+    if (const auto* label = dynamic_cast<const ui::Label*>(&view)) {
+        out.push_back(label->text());
+    }
+    for (const auto& child : view.children()) {
+        contentTexts(*child, out);
+    }
+}
+
+bool inContent(Shell& shell, const std::string& text) {
+    std::vector<std::string> all;
+    contentTexts(shell.application->root(), all);
+    return std::find(all.begin(), all.end(), text) != all.end();
+}
+
 }  // namespace
 
 TEST_CASE("home signed out: a row per topic, no signed-in feed") {
     Shell shell;
     open(shell, app::Tab::Home);
     for (const char* topic : {"Music", "Video games", "News", "Sports", "Science"}) {
-        CHECK_MESSAGE(shows(*shell.application, topic), topic);
+        CHECK_MESSAGE(inContent(shell, topic), topic);
     }
-    CHECK(shows(*shell.application, "Shorts"));  // the first topic's Shorts, after its row
-    CHECK_FALSE(shows(*shell.application, "For you"));
+    CHECK(inContent(shell, "Shorts"));  // the first topic's Shorts, after its row
+    CHECK_FALSE(shows(*shell.application, "Recommended for you"));
     CHECK(shell.youtube.requestsTo("/youtubei/v1/search").size() == 6);
     CHECK(shell.youtube.requestsTo("/youtubei/v1/browse").empty());
     CHECK(cards(shell) > 0);
@@ -75,10 +95,10 @@ TEST_CASE("home signed in: recommendations and subscriptions first, then the use
     shell.session.settings().customTopics = true;
     shell.session.settings().homeRows = app::defaultHomeRows({"Cuisine"});
     open(shell, app::Tab::Home);
-    CHECK(shows(*shell.application, "For you"));
+    CHECK(shows(*shell.application, "Recommended for you"));
     CHECK(shows(*shell.application, "Subscriptions"));
     CHECK(shows(*shell.application, "Cuisine"));
-    CHECK_FALSE(shows(*shell.application, "Music"));
+    CHECK_FALSE(inContent(shell, "Music"));
     const auto browses = shell.youtube.requestsTo("/youtubei/v1/browse");
     REQUIRE(browses.size() == 2);
     CHECK(browses[0].authorization == "Bearer demo-access-token");
@@ -87,18 +107,10 @@ TEST_CASE("home signed in: recommendations and subscriptions first, then the use
 
 namespace {
 
-// the wanted row titles on the screen below the tab bar, in order
+// the wanted row titles on the screen beside the sidebar, in order
 std::vector<std::string> titlesOf(Shell& shell, const std::vector<std::string>& wanted) {
     std::vector<std::string> all;
-    texts(shell.application->root(), all);
-    auto* bar = findView<app::NavBar>(shell.application->root());
-    REQUIRE(bar != nullptr);
-    std::vector<std::string> tabs;
-    texts(*bar, tabs);
-    ui::View* menu = anyNamed(shell.application->root(), "home menu");
-    REQUIRE(menu != nullptr);
-    texts(*menu, tabs);  // the menu names sections too
-    all.erase(all.begin(), all.begin() + static_cast<std::ptrdiff_t>(tabs.size()));  // bar and menu come first
+    contentTexts(shell.application->root(), all);
     std::vector<std::string> found;
     for (const std::string& text : all) {
         if (std::find(wanted.begin(), wanted.end(), text) != wanted.end()) {
@@ -135,8 +147,8 @@ TEST_CASE("home: History on shows YouTube's history between For you and Subscrip
     shell.session.settings().homeRows = app::defaultHomeRows({"Cuisine"});
     shell.session.settings().homeRows[1].on = true;
     open(shell, app::Tab::Home);
-    CHECK(titlesOf(shell, {"For you", "History", "Subscriptions", "Cuisine"}) ==
-          std::vector<std::string>{"For you", "History", "Subscriptions", "Cuisine"});
+    CHECK(titlesOf(shell, {"Recommended for you", "History", "Subscriptions", "Cuisine"}) ==
+          std::vector<std::string>{"Recommended for you", "History", "Subscriptions", "Cuisine"});
     CHECK(browsesOf(shell, "FEhistory") == 1);
 }
 
@@ -166,8 +178,8 @@ TEST_CASE("home: the rows follow the list's order") {
     std::rotate(rows.begin(), rows.begin() + 3, rows.end());  // the topic before For you
     shell.session.settings().homeRows = rows;
     open(shell, app::Tab::Home);
-    CHECK(titlesOf(shell, {"For you", "Subscriptions", "Cuisine"}) ==
-          std::vector<std::string>{"Cuisine", "For you", "Subscriptions"});
+    CHECK(titlesOf(shell, {"Recommended for you", "Subscriptions", "Cuisine"}) ==
+          std::vector<std::string>{"Cuisine", "Recommended for you", "Subscriptions"});
 }
 
 TEST_CASE("home: Subscriptions off asks no FEsubscriptions") {
@@ -177,8 +189,8 @@ TEST_CASE("home: Subscriptions off asks no FEsubscriptions") {
     shell.session.settings().homeRows = app::defaultHomeRows({"Cuisine"});
     shell.session.settings().homeRows[2].on = false;
     open(shell, app::Tab::Home);
-    CHECK(titlesOf(shell, {"For you", "Subscriptions", "Cuisine"}) ==
-          std::vector<std::string>{"For you", "Cuisine"});
+    CHECK(titlesOf(shell, {"Recommended for you", "Subscriptions", "Cuisine"}) ==
+          std::vector<std::string>{"Recommended for you", "Cuisine"});
     CHECK(browsesOf(shell, "FEsubscriptions") == 0);
     CHECK(browsesOf(shell, "FEwhat_to_watch") == 1);
 }
@@ -257,21 +269,39 @@ TEST_CASE("search: no result and a failed search say so") {
     CHECK(cards(shell) >= 2);
 }
 
-TEST_CASE("Up from the content lands on the current tab, not on the last tab visited in the bar") {
+TEST_CASE("Up from the content lands on the current section, not on the last one visited in the sidebar") {
     Shell shell;
     open(shell, app::Tab::Home);
     auto* bar = findView<app::NavBar>(shell.application->root());
     REQUIRE(bar != nullptr);
     REQUIRE(shell.application->focus().focus(bar->currentTab()));
-    shell.press(Action::Right);  // onto "Search", not opened
-    shell.press(Action::Right);  // "Subscriptions"
+    shell.press(Action::Down);  // onto "Search", not opened
+    shell.press(Action::Down);  // "Shorts"
     auto* card = findView<app::VideoCard>(shell.application->root());
     REQUIRE(card != nullptr);
     REQUIRE(shell.application->focus().focus(card));
-    shell.press(Action::Up);  // first Home's menu, above the videos
-    CHECK(shell.application->focus().focused()->name == "home tile");
     shell.press(Action::Up);
     CHECK(shell.application->focus().focused() == bar->currentTab());
+}
+
+TEST_CASE("music: a row per kind of music, each found by a search") {
+    Shell shell;
+    open(shell, app::Tab::Music);
+    CHECK(shell.youtube.requestsTo("/youtubei/v1/search").size() == 5);
+    for (const char* title : {"Music", "New music", "Live music", "Music mixes", "Chill music"}) {
+        CHECK_MESSAGE(inContent(shell, title), title);
+    }
+}
+
+TEST_CASE("shorts: a row of Shorts per home topic") {
+    Shell shell;
+    open(shell, app::Tab::Shorts);
+    const auto searches = shell.youtube.requestsTo("/youtubei/v1/search");
+    CHECK(searches.size() == 5);
+    for (const auto& request : searches) {
+        CHECK(request.body.find("\"params\":\"EgIQCQ==\"") != std::string::npos);
+    }
+    CHECK(cards(shell) > 0);
 }
 
 TEST_CASE("search: filters ask YouTube with their params; the button counts them; Shorts and channels show") {
@@ -285,7 +315,7 @@ TEST_CASE("search: filters ask YouTube with their params; the button counts them
     REQUIRE(shell.application->hasModal());
     pressAnywhere(shell, "Type: All");
     shell.frames(3);
-    pressAnywhere(shell, "Shorts");
+    pressInDialog(shell, "Shorts");
     shell.frames(5);
     bool shortsAsked = false;
     for (const auto& r : shell.youtube.requestsTo("/youtubei/v1/search")) {

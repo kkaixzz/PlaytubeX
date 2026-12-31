@@ -380,5 +380,14 @@
   "settings.help.update": "Checks whether a newer Playtube is published and offers to download it, ready to install from GoldHEN.",
   "settings.help.crash_reports": "After a crash, offers at the next start a QR code that opens a ready-made report on GitHub. Nothing is sent without you.",
   "settings.help.setup": "Goes through the first-launch setup again, from the language to the preferences.",
-  "settings.help.licenses": "The licences of the free software Playtube is built with."
+  "settings.help.licenses": "The licences of the free software Playtube is built with.",
+  "home.recommended": "Recommended for you",
+  "home.more": "More videos you might like",
+  "library.liked": "Liked videos",
+  "music.new": "New music",
+  "music.live": "Live music",
+  "music.mixes": "Music mixes",
+  "music.chill": "Chill music",
+  "player.share": "Share",
+  "share.scan": "Scan this code with your phone to open the video."
 }

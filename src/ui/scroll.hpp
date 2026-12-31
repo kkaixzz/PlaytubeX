@@ -27,9 +27,6 @@ public:
     // A focusable row at the top (the navigation bar) that does not count as the first row: the row after it
     // still keeps the content above it on screen.
     void setHeader(const View* header) { header_ = header; }
-    // A row above the first one (Home's menu) that stays on screen while that first row has the focus: alone
-    // above the focused row, it does not scroll the page. Compared by address only.
-    void setIntro(const View* intro) { intro_ = intro; }
     View* content() const;
     float scrollOffset() const { return offset_; }
 
@@ -46,7 +43,6 @@ private:
     float maxOffset() const;
 
     const View* header_ = nullptr;
-    const View* intro_ = nullptr;
     float offset_ = 0;
     float targetOffset_ = 0;
     float contentHeight_ = 0;

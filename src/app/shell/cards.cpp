@@ -22,13 +22,14 @@ namespace playtube::app {
 namespace {
 
 // normal: four cards across the screen; large: three (3 x 556 + 2 gaps of 28 fill the 1728 px between the margins)
-constexpr float kNormalWidth = 400;
-constexpr float kLargeWidth = 556;
+constexpr float kNormalWidth = 354;   // four across beside the sidebar
+constexpr float kLargeWidth = 476;    // three across beside the sidebar
+constexpr float kCompactWidth = 400;  // the player's suggestions, whatever the setting
 constexpr float kLargeText = 1.18f;  // the cards' texts grow less than their pictures
 bool gLarge = true;
 
-// `compact`: the normal size whatever the setting (the player's suggestions, over the video)
-float imageWidth(bool compact) { return gLarge && !compact ? kLargeWidth : kNormalWidth; }
+// `compact`: one size whatever the setting (the player's suggestions, over the video)
+float imageWidth(bool compact) { return compact ? kCompactWidth : gLarge ? kLargeWidth : kNormalWidth; }
 float imageHeight(bool compact) { return std::roundf(imageWidth(compact) * 9 / 16); }
 float textScale(bool compact) { return gLarge && !compact ? kLargeText : 1.0f; }
 float titleHeight(bool compact) { return std::roundf(64 * textScale(compact)); }  // two lines

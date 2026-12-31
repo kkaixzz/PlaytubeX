@@ -161,3 +161,26 @@ TEST_CASE("the home's topic rows keep the videos: no channel, no playlist") {
     CHECK(list[1].id == "b");
     CHECK(list[2].id == "c");
 }
+
+TEST_CASE("splitPage: the first videos stay, the rest takes the way to the next pages") {
+    youtube::VideoPage page;
+    for (int i = 0; i < 5; ++i) {
+        youtube::Video video;
+        video.id = std::to_string(i);
+        page.items.push_back(video);
+    }
+    page.continuation = "next";
+    const youtube::VideoPage rest = app::splitPage(page, 3);
+    REQUIRE(page.items.size() == 3);
+    REQUIRE(rest.items.size() == 2);
+    CHECK(rest.items.front().id == "3");
+    CHECK(rest.continuation == "next");
+    CHECK(page.continuation.empty());
+
+    youtube::VideoPage small;
+    small.items.resize(2);
+    small.continuation = "more";
+    CHECK(app::splitPage(small, 3).items.empty());
+    CHECK(small.items.size() == 2);
+    CHECK(small.continuation == "more");
+}

@@ -152,6 +152,7 @@ ui::Insets rowPadding() {
 }
 
 ui::Insets pagePadding() { return {ui::theme().spacingXxl, 96, 120, 96}; }
+ui::Insets tabPadding() { return {ui::theme().spacingXxl, 48, 120, 48}; }
 
 std::string initialOf(const std::string& name) {
     if (name.empty()) {
@@ -180,13 +181,13 @@ std::shared_ptr<const ui::SvgPicture>& logoPicture() {
     return picture;
 }
 
-// "Playtube." in text, or the logo picture while there is one
+// "Playtube X" in text, or the logo picture while there is one
 class Logo : public ui::Box {
 public:
     Logo() : ui::Box(ui::Axis::Row) {
         const ui::FontStyle style{ui::theme().fontLogo, ui::FontWeight::Bold};
         add<ui::Label>("Playtube", style);
-        add<AccentLabel>(".", style);
+        add<AccentLabel>(" X", style);
         all().push_back(this);
     }
     ~Logo() override {

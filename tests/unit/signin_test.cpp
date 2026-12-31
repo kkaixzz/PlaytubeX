@@ -13,7 +13,7 @@ TEST_CASE("sign-in by code from the bar: the code, waiting, then signed in with 
     shell.youtube.setPendingPolls(2);
     shell.application->replace(app::makeTab(shell.session, app::Tab::Home));
     shell.frames(5);
-    CHECK_FALSE(shows(*shell.application, "For you"));
+    CHECK_FALSE(shows(*shell.application, "Recommended for you"));
     pressAnywhere(shell, "Sign in");
     shell.frames(5);
     CHECK(shows(*shell.application, "ABC-DEF-GHI"));
@@ -28,7 +28,7 @@ TEST_CASE("sign-in by code from the bar: the code, waiting, then signed in with 
     shell.frames(5);
     CHECK(shell.session.account().signedIn());
     CHECK(shell.session.account().name() == "D\xC3\xA9mo");
-    CHECK(shows(*shell.application, "For you"));  // back on the home, now signed in
+    CHECK(shows(*shell.application, "Recommended for you"));  // back on the home, now signed in
     CHECK(shows(*shell.application, "D"));         // the account's initial on the bar
     CHECK_FALSE(shows(*shell.application, "Sign in"));
 }

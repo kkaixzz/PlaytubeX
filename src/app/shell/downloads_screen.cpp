@@ -129,13 +129,11 @@ public:
         column_ = add<ui::Box>(ui::Axis::Column);
         column_->width = ui::SizeSpec::fill();
         column_->height = ui::SizeSpec::fill();
-        column_->padding = pagePadding();
+        column_->padding = mode_ == Mode::Tab ? tabPadding() : pagePadding();  // a group and a search have no sidebar
         column_->padding.bottom = 0;
         column_->gap = ui::theme().spacingL;
         if (mode_ == Mode::Tab) {
-            auto* bar = column_->add<NavBar>(session_, Tab::Downloads);
-            setStart(bar->currentTab());
-            bindTabKeys(*this, session_, Tab::Downloads);
+            setStart(addSidebar(*this, *column_, session_, Tab::Downloads)->currentTab());
         } else {
             const std::string title = ui::tr(mode_ == Mode::Group ? "downloads.group.title" : "downloads.search.results",
                                              {core::withoutEmoji(what_)});

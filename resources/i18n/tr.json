@@ -380,5 +380,14 @@
   "settings.help.update": "Daha yeni bir Playtube yayımlanıp yayımlanmadığına bakar ve GoldHEN'den kurulmaya hazır olarak indirmeyi önerir.",
   "settings.help.crash_reports": "Bir çökmeden sonra, sonraki açılışta GitHub'da hazır bir rapor açan QR kodu sunar. Siz onaylamadan hiçbir şey gönderilmez.",
   "settings.help.setup": "İlk açılış kurulumunu, dilden tercihlere kadar yeniden yapar.",
-  "settings.help.licenses": "Playtube'un yapıldığı özgür yazılımların lisansları."
+  "settings.help.licenses": "Playtube'un yapıldığı özgür yazılımların lisansları.",
+  "home.recommended": "Sizin için önerilenler",
+  "home.more": "Beğenebileceğiniz diğer videolar",
+  "library.liked": "Beğenilen videolar",
+  "music.new": "Yeni müzik",
+  "music.live": "Canlı müzik",
+  "music.mixes": "Müzik karışımları",
+  "music.chill": "Sakin müzik",
+  "player.share": "Paylaş",
+  "share.scan": "Videoyu açmak için bu kodu telefonunuzla okutun."
 }

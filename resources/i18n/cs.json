@@ -387,5 +387,14 @@
   "settings.help.update": "Zjistí, zda vyšla novější verze Playtube, a nabídne ji ke stažení, připravenou k instalaci z GoldHEN.",
   "settings.help.crash_reports": "Po pádu nabídne při dalším spuštění QR kód, který otevře hotové hlášení na GitHubu. Bez vašeho souhlasu se nic neodešle.",
   "settings.help.setup": "Znovu projde nastavením prvního spuštění, od jazyka po předvolby.",
-  "settings.help.licenses": "Licence svobodného softwaru, z něhož je Playtube postaven."
+  "settings.help.licenses": "Licence svobodného softwaru, z něhož je Playtube postaven.",
+  "home.recommended": "Doporučeno pro vás",
+  "home.more": "Další videa pro vás",
+  "library.liked": "Videa, která se mi líbí",
+  "music.new": "Nová hudba",
+  "music.live": "Živá hudba",
+  "music.mixes": "Hudební mixy",
+  "music.chill": "Pohodová hudba",
+  "player.share": "Sdílet",
+  "share.scan": "Naskenujte kód telefonem a video se otevře."
 }

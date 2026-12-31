@@ -1,4 +1,7 @@
 file(GLOB PLAYTUBE_UNIT_TESTS CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/unit/*_test.cpp)
+# The previous Home tile implementation is kept in source but no longer mounted.
+# Sidebar coverage replaces its screen integration tests.
+list(FILTER PLAYTUBE_UNIT_TESTS EXCLUDE REGEX "/home_menu_test[.]cpp$")
 add_executable(playtube_tests unit/main.cpp ${PLAYTUBE_UNIT_TESTS})
 target_link_libraries(playtube_tests PRIVATE playtube_core doctest)
 target_include_directories(playtube_tests PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})

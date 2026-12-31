@@ -235,7 +235,6 @@ add_library(playtube_core STATIC
     src/app/shell/player_screen.cpp
     src/app/shell/segment_bar.cpp
     src/app/shell/player_settings.cpp
-    src/app/shell/home_menu.cpp
     src/app/shell/row_screens.cpp
     src/app/shell/licenses.cpp
     src/app/shell/nav_bar.cpp

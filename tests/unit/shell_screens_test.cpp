@@ -46,19 +46,12 @@ struct SettingsShell {
 
 }  // namespace
 
-TEST_CASE("the app opens on Home with four tabs and the settings' gear beside the account; each replaces the screen") {
+TEST_CASE("the app opens on Home with a labelled sidebar; each section replaces the screen") {
     Shell shell;
     shell.application->replace(app::makeTab(shell.session, app::Tab::Home));
     shell.frames(10);
-    for (const char* tab : {"Home", "Search", "Subscriptions", "Library"}) {
+    for (const char* tab : {"Home", "Search", "Shorts", "Music", "Subscriptions", "Library", "Downloads", "Settings"}) {
         CHECK_MESSAGE(shows(*shell.application, tab), tab);
-    }
-    auto* bar = findView<app::NavBar>(shell.application->root());
-    REQUIRE(bar != nullptr);
-    std::vector<std::string> inBar;
-    texts(*bar, inBar);
-    for (const std::string& text : inBar) {
-        CHECK(text != "Settings");  // no text tab in the bar: the gear there, a tile on Home
     }
     pressAnywhere(shell, "Library");
     shell.frames(5);
@@ -70,7 +63,7 @@ TEST_CASE("the app opens on Home with four tabs and the settings' gear beside th
     shell.frames(5);
     CHECK(shell.application->depth() == 1);
     CHECK(shows(*shell.application, "Display"));  // the first category's card
-    // on the settings, Up from the first card lands on the gear (the screen shown)
+    // on the settings, Up from the first card lands on the sidebar's "Settings" (the screen shown)
     shell.press(Action::Up);
     CHECK(shell.application->focus().focused() == anyNamed(shell.application->root(), "settings"));
 }

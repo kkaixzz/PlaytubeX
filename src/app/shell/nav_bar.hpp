@@ -2,91 +2,74 @@
 
 #include <functional>
 #include <string>
+#include <vector>
 
 #include "app/shell/session.hpp"
 #include "ui/box.hpp"
+#include "ui/icon_button.hpp"
 #include "ui/label.hpp"
 
 namespace playtube::app {
 
-enum class Tab { Home, Search, Subscriptions, Library, Downloads, Settings };
+enum class Tab { Home, Search, Shorts, Music, Subscriptions, Library, Downloads, Settings };
 
-// A tab of the navigation bar: focused, it fills with the accent; the current tab is underlined with it.
+// The sidebar's width: a tab screen's content starts at its right.
+constexpr float kSidebarWidth = 320;
+
+// An entry of the sidebar, an icon then the section's name: focused, it fills with the focus colour; the screen
+// shown is marked with a bar of the accent.
 class NavTab : public ui::Box {
 public:
-    NavTab(std::string text, bool current, std::function<void()> onPress);
-    // a dot of the accent at the top right while it answers true (Paramètres: an update is available)
+    NavTab(ui::Icon icon, std::string text, bool current, std::function<void()> onPress);
+    // a dot of the accent at the right while it answers true (new subscriptions, an update is available)
     std::function<bool()> badge;
     void onFocusChanged(bool focused) override;
     void onThemeChanged() override;
-    void setCompact();  // less room on its sides (a crowded bar)
     void draw(NVGcontext* vg) const override;
 
 private:
     void refresh();
+    ui::Icon icon_;
     bool current_;
     bool focused_ = false;
+    ui::View* iconSpace_;
     ui::Label* label_;
 };
 
-// Paramètres, as a gear beside the account (top right): filled with the accent when focused, underlined when it is
-// the screen shown, a dot while an update is published.
-class SettingsGear : public ui::View {
-public:
-    SettingsGear(bool current, std::function<void()> onPress);
-    std::function<bool()> badge;
-    void onFocusChanged(bool focused) override {
-        focused_ = focused;
-        markDirty();
-    }
-    void draw(NVGcontext* vg) const override;
-
-private:
-    bool current_;
-    bool focused_ = false;
-};
-
-// ↻ beside the gear on the tabs that keep their first page: ✕ loads the tab again at once.
-class ReloadButton : public ui::View {
+// "Reload", on the tabs that keep their first page: ✕ loads the tab again at once.
+class ReloadButton : public NavTab {
 public:
     explicit ReloadButton(std::function<void()> onPress);
-    void onFocusChanged(bool focused) override {
-        focused_ = focused;
-        markDirty();
-    }
-    void draw(NVGcontext* vg) const override;
-
-private:
-    bool focused_ = false;
 };
 
-// The top line of the tab screens: the logo, then the five tabs, the clock, the ↻ (on the tabs that keep their pages),
-// the settings' gear and the account. ✕ on a tab replaces the screen stack with that tab's screen.
 class ClockLabel;
 
+// The fixed left sidebar of the tab screens: the logo, the sections (Home, Search, Shorts, Music, Subscriptions,
+// Library, Downloads), then at the bottom Reload (on the tabs that keep their pages), Settings, the account and
+// the clock. ✕ on an entry replaces the screen stack with that tab's screen. ↑ / ↓ go through the entries,
+// → goes back to the content (`content`: the screen's view beside the sidebar).
 class NavBar : public ui::Box {
 public:
-    NavBar(AppSession& session, Tab current);
+    NavBar(AppSession& session, Tab current, ui::View* content = nullptr);
     Tab tab() const { return tab_; }
     ui::View* currentTab() const { return current_; }
-    // coming into the bar (Up from the content), the focus lands on the current tab
+    // coming into the sidebar from the content, the focus lands on the current tab
     ui::View* focusEntry() override { return current_ != nullptr ? current_ : ui::Box::focusEntry(); }
-    int roomStep() const { return roomStep_; }  // how many of layout()'s steps were taken to make room
-
-protected:
-    // When the line is too long for the screen (a language's long tab names, "Se connecter"), it makes room
-    // step by step: the clock loses its date, the spaces after the logo and after the clock narrow, the tabs stand
-    // closer, then the clock goes.
-    void layout(ui::TextMetrics& metrics) override;
+    ui::View* navigate(ui::View* from, ui::Direction direction) override;
 
 private:
     Tab tab_;
     ui::View* current_ = nullptr;
-    ClockLabel* clock_ = nullptr;
-    ui::View* spacer_ = nullptr;
-    ui::View* reload_ = nullptr;
-    int roomStep_ = 0;  // how many of those steps were taken
+    ui::View* content_;
+    std::vector<ui::View*> stops_;  // the focusable entries, top to bottom
 };
+
+// The sections the sidebar shows, in order (no Shorts when they are hidden in the settings): L1 / R1 go through them.
+std::vector<Tab> shownTabs(const AppSession& session);
+
+// Puts the sidebar on a tab screen, at the left of `content` (a child of the screen, which fills it), and binds
+// L1 / R1. The sidebar is returned.
+NavBar* addSidebar(ui::View& screen, ui::View& content, AppSession& session, Tab current);
 
 // The header's date and time ("Vendredi 16 · 21:45"); every one shown is set again when the minute changes.
 class ClockLabel : public ui::Label {

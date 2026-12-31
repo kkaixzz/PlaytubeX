@@ -18,7 +18,8 @@ ui::FontStyle bodyStrong();
 ui::FontStyle headingText();
 ui::FontStyle titleText(ui::FontWeight weight);
 ui::Insets rowPadding();   // a one-line row
-ui::Insets pagePadding();  // a scrolling page under the navigation bar
+ui::Insets pagePadding();  // a scrolling page of its own (no sidebar)
+ui::Insets tabPadding();   // a tab's page, beside the sidebar
 
 // "1:05", "1:02:26" (negative: "0:00").
 std::string clockText(double seconds);
@@ -43,7 +44,7 @@ ui::Box* addMessage(ui::Box& column, const std::string& text, const std::string&
 // First code point of a name, upper-cased for ASCII letters ("?" when empty).
 std::string initialOf(const std::string& name);
 
-// "Playtube." with the dot in the accent colour; the picture given to setLogoPicture instead while there is one
+// "Playtube X" with the X in the accent colour; the picture given to setLogoPicture instead while there is one
 // (the YouTube logo, when the user chose it in the settings). Every logo shown changes at once.
 std::unique_ptr<ui::View> makeLogo();
 void setLogoPicture(std::shared_ptr<const ui::SvgPicture> picture);

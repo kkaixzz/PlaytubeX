@@ -5,8 +5,10 @@
 wait 20
 screenshot signed_home
 press Up
-press Right
-press Right
+press Down
+press Down
+press Down
+press Down
 press Confirm
 wait 15
 screenshot signed_subscriptions
@@ -19,7 +21,7 @@ screenshot signed_channels
 press Back
 wait 5
 press Up
-press Right
+press Down
 press Confirm
 wait 15
 screenshot signed_library

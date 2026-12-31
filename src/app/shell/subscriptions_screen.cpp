@@ -81,12 +81,10 @@ public:
         column_ = add<ui::Box>(ui::Axis::Column);
         column_->width = ui::SizeSpec::fill();
         column_->height = ui::SizeSpec::fill();
-        column_->padding = pagePadding();
+        column_->padding = tabPadding();
         column_->padding.bottom = 0;
         column_->gap = ui::theme().spacingL;
-        auto* bar = column_->add<NavBar>(session_, Tab::Subscriptions);
-        setStart(bar->currentTab());
-        bindTabKeys(*this, session_, Tab::Subscriptions);
+        setStart(addSidebar(*this, *column_, session_, Tab::Subscriptions)->currentTab());
         messages_ = column_->add<ui::Box>(ui::Axis::Column);
         local_ = !session_.account().signedIn();
         if (local_ && session_.library().channels().empty()) {

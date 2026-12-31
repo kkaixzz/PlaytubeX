@@ -380,5 +380,14 @@
   "settings.help.update": "檢查是否發布了更新的 Playtube，並提供下載，下載後可直接從 GoldHEN 安裝。",
   "settings.help.crash_reports": "發生當機後，下次啟動時提供一個 QR 碼，開啟 GitHub 上準備好的回報。未經你同意不會傳送任何內容。",
   "settings.help.setup": "重新進行首次啟動的設定，從語言到偏好。",
-  "settings.help.licenses": "建構 Playtube 所用自由軟體的授權。"
+  "settings.help.licenses": "建構 Playtube 所用自由軟體的授權。",
+  "home.recommended": "為你推薦",
+  "home.more": "你可能喜歡的其他影片",
+  "library.liked": "喜歡的影片",
+  "music.new": "新歌",
+  "music.live": "現場音樂",
+  "music.mixes": "音樂合輯",
+  "music.chill": "輕鬆音樂",
+  "player.share": "分享",
+  "share.scan": "用手機掃描此 QR 碼即可開啟影片。"
 }

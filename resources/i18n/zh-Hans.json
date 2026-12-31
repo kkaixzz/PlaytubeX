@@ -380,5 +380,14 @@
   "settings.help.update": "检查是否发布了更新的 Playtube，并提供下载，下载后可直接从 GoldHEN 安装。",
   "settings.help.crash_reports": "发生崩溃后，下次启动时提供一个二维码，打开 GitHub 上准备好的报告。未经你同意不会发送任何内容。",
   "settings.help.setup": "重新进行首次启动的设置，从语言到偏好。",
-  "settings.help.licenses": "构建 Playtube 所用自由软件的许可证。"
+  "settings.help.licenses": "构建 Playtube 所用自由软件的许可证。",
+  "home.recommended": "为你推荐",
+  "home.more": "你可能喜欢的更多视频",
+  "library.liked": "赞过的视频",
+  "music.new": "新歌",
+  "music.live": "现场音乐",
+  "music.mixes": "音乐合辑",
+  "music.chill": "轻松音乐",
+  "player.share": "分享",
+  "share.scan": "用手机扫描此二维码即可打开视频。"
 }

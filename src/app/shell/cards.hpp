@@ -16,7 +16,7 @@ namespace playtube::app {
 
 // A video card: the 400x225 thumbnail with its duration (or "EN DIRECT") in the corner, the title on two lines,
 // the channel, then the views and the date.
-// `compact`: the normal size whatever the setting.
+// `compact`: the player's size whatever the setting.
 ui::Size videoCardSize(bool compact = false);
 // The cards' size, the "interface size" setting: large (the default: three cards across the screen, one row and the
 // top of the next, as on a TV) or normal (four across). Screens built afterwards use it.

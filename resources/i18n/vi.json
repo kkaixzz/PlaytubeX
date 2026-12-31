@@ -380,5 +380,14 @@
   "settings.help.update": "Kiểm tra xem có Playtube mới hơn không và đề nghị tải về, sẵn sàng cài từ GoldHEN.",
   "settings.help.crash_reports": "Sau sự cố, lần khởi động sau Playtube đề nghị một mã QR mở báo cáo soạn sẵn trên GitHub. Không có gì được gửi đi nếu bạn không đồng ý.",
   "settings.help.setup": "Chạy lại thiết lập lần đầu, từ ngôn ngữ đến tùy chọn.",
-  "settings.help.licenses": "Giấy phép của phần mềm tự do dùng để xây dựng Playtube."
+  "settings.help.licenses": "Giấy phép của phần mềm tự do dùng để xây dựng Playtube.",
+  "home.recommended": "Đề xuất cho bạn",
+  "home.more": "Video khác bạn có thể thích",
+  "library.liked": "Video đã thích",
+  "music.new": "Nhạc mới",
+  "music.live": "Nhạc sống",
+  "music.mixes": "Danh sách nhạc kết hợp",
+  "music.chill": "Nhạc thư giãn",
+  "player.share": "Chia sẻ",
+  "share.scan": "Quét mã này bằng điện thoại để mở video."
 }

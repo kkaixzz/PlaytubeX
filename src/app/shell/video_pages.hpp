@@ -49,6 +49,10 @@ private:
 // Removes the Shorts of a page (the setting "Shorts" off).
 void dropShorts(youtube::VideoPage& page);
 
+// Cuts `page` after its first `keep` videos and gives the rest, with the way to the next pages: `page` then ends
+// there. A page of `keep` videos or fewer stays whole and the rest is empty.
+youtube::VideoPage splitPage(youtube::VideoPage& page, std::size_t keep);
+
 // The first page of a list.
 using First = std::function<core::Result<youtube::VideoPage>(const core::CancelToken& cancel)>;
 

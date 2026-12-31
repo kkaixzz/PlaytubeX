@@ -394,5 +394,14 @@
   "settings.help.update": "يتحقق من نشر إصدار أحدث من Playtube ويعرض تنزيله، جاهزًا للتثبيت من GoldHEN.",
   "settings.help.crash_reports": "بعد عطل، يعرض عند التشغيل التالي رمز QR يفتح تقريرًا جاهزًا على GitHub. لا يُرسَل شيء دون موافقتك.",
   "settings.help.setup": "يعيد خطوات إعداد التشغيل الأول، من اللغة إلى التفضيلات.",
-  "settings.help.licenses": "تراخيص البرمجيات الحرة التي بُني بها Playtube."
+  "settings.help.licenses": "تراخيص البرمجيات الحرة التي بُني بها Playtube.",
+  "home.recommended": "مقترحة لك",
+  "home.more": "مزيد من الفيديوهات التي قد تعجبك",
+  "library.liked": "الفيديوهات التي أعجبتني",
+  "music.new": "موسيقى جديدة",
+  "music.live": "موسيقى حية",
+  "music.mixes": "مزيج موسيقي",
+  "music.chill": "موسيقى هادئة",
+  "player.share": "مشاركة",
+  "share.scan": "امسح هذا الرمز بهاتفك لفتح الفيديو."
 }

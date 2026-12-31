@@ -380,5 +380,14 @@
   "settings.help.update": "Verifica se há um Playtube mais recente e propõe transferi-lo, pronto a instalar a partir do GoldHEN.",
   "settings.help.crash_reports": "Após uma falha, propõe no arranque seguinte um código QR que abre um relatório pronto no GitHub. Nada é enviado sem si.",
   "settings.help.setup": "Repete a configuração do primeiro arranque, do idioma às preferências.",
-  "settings.help.licenses": "As licenças do software livre com que o Playtube é construído."
+  "settings.help.licenses": "As licenças do software livre com que o Playtube é construído.",
+  "home.recommended": "Recomendados para você",
+  "home.more": "Mais vídeos para você",
+  "library.liked": "Vídeos curtidos",
+  "music.new": "Música nova",
+  "music.live": "Música ao vivo",
+  "music.mixes": "Mixes musicais",
+  "music.chill": "Música relaxante",
+  "player.share": "Compartilhar",
+  "share.scan": "Leia este código com o celular para abrir o vídeo."
 }

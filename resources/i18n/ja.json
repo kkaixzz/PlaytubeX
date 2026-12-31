@@ -380,5 +380,14 @@
   "settings.help.update": "新しい Playtube が公開されているか確認し、ダウンロードを提案します。GoldHEN からそのままインストールできます。",
   "settings.help.crash_reports": "異常終了のあと、次回の起動時に GitHub の作成済みレポートを開く QR コードを表示します。操作しない限り、何も送信されません。",
   "settings.help.setup": "初回起動時のセットアップを、言語から設定項目までやり直します。",
-  "settings.help.licenses": "Playtube が使っているフリーソフトウェアのライセンスです。"
+  "settings.help.licenses": "Playtube が使っているフリーソフトウェアのライセンスです。",
+  "home.recommended": "あなたへのおすすめ",
+  "home.more": "こちらもおすすめ",
+  "library.liked": "高く評価した動画",
+  "music.new": "新着音楽",
+  "music.live": "ライブ音楽",
+  "music.mixes": "ミックス音楽",
+  "music.chill": "リラックス音楽",
+  "player.share": "共有",
+  "share.scan": "スマートフォンでこのコードを読み取ると動画が開きます。"
 }

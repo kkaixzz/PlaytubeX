@@ -1,6 +1,7 @@
 #include "app/shell/video_pages.hpp"
 
 #include <algorithm>
+#include <iterator>
 #include <utility>
 
 #include "app/shell/screens.hpp"
@@ -147,6 +148,19 @@ VideoPages::Fetch signedInFeedMore(AppSession& session) {
             [&](const std::string& token) { return shared->youtube().feedMore(continuation, token, cancel); },
             cancel);
     };
+}
+
+youtube::VideoPage splitPage(youtube::VideoPage& page, std::size_t keep) {
+    youtube::VideoPage rest;
+    if (page.items.size() <= keep) {
+        return rest;
+    }
+    const auto cut = page.items.begin() + static_cast<std::ptrdiff_t>(keep);
+    rest.items.assign(std::make_move_iterator(cut), std::make_move_iterator(page.items.end()));
+    page.items.erase(cut, page.items.end());
+    rest.continuation = std::move(page.continuation);
+    page.continuation.clear();
+    return rest;
 }
 
 VideosSource::Action playAction(AppSession& session) {

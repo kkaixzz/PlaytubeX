@@ -78,9 +78,13 @@ TEST_CASE("library signed in: history and watch later rows") {
     CHECK(shows(*shell.application, "History"));
     CHECK(shows(*shell.application, "Watch later"));
     const auto browses = shell.youtube.requestsTo("/youtubei/v1/browse");
-    REQUIRE(browses.size() >= 2);
-    CHECK(browses[0].body.find("FEhistory") != std::string::npos);
-    CHECK(browses[1].body.find("VLWL") != std::string::npos);
+    for (const char* browseId : {"VLWL", "VLLL", "FEhistory"}) {  // watch later, liked videos, history
+        bool asked = false;
+        for (const auto& request : browses) {
+            asked = asked || request.body.find(browseId) != std::string::npos;
+        }
+        CHECK_MESSAGE(asked, browseId);
+    }
 }
 
 TEST_CASE("a revoked sign-in on a feed: the tab comes back signed out, with the invitation") {
@@ -105,7 +109,7 @@ TEST_CASE("home signed in: a revoked sign-in brings the home back signed out") {
     open(shell, app::Tab::Home);
     shell.frames(5);
     CHECK_FALSE(shell.session.account().signedIn());
-    CHECK_FALSE(shows(*shell.application, "For you"));
+    CHECK_FALSE(shows(*shell.application, "Recommended for you"));
     CHECK(shows(*shell.application, "Cuisine"));
 }
 
@@ -114,7 +118,7 @@ TEST_CASE("Up from the sign-in invitation lands on the current tab") {
     open(shell, app::Tab::Library);
     auto* bar = findView<app::NavBar>(shell.application->root());
     REQUIRE(bar != nullptr);
-    shell.press(Action::Down);
+    shell.press(Action::Right);  // into the content, beside the sidebar
     REQUIRE(shell.application->focus().focused() != bar->currentTab());
     shell.press(Action::Up);
     CHECK(shell.application->focus().focused() == bar->currentTab());
