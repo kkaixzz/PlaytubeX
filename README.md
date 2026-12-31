@@ -83,7 +83,8 @@ Design notes: [docs/INSPECTION.md](docs/INSPECTION.md) and [docs/ROADMAP.md](doc
 You need a PS4 already running GoldHEN.
 
 1. **Back up your data first.** This replaces Playtube (same title ID) and shares its data.
-2. Download the zip from [Releases](https://github.com/kkaixzz/PlaytubeX/releases) and unzip it. Inside is the `.pkg`.
+2. Get the `.pkg` from the [v0.1.0-beta release](https://github.com/kkaixzz/PlaytubeX/releases/tag/v0.1.0-beta): use the
+   `.pkg` under Assets, or, if none is listed there, follow the download link in the release notes and unzip it.
 3. Copy the `.pkg` to the console (USB drive or FTP).
 4. Install it from GoldHEN, Debug Settings, Package Installer.
 5. Start it from the home screen.
