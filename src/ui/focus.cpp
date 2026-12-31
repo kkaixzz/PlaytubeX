@@ -32,15 +32,32 @@ float absolute(float value) { return value < 0 ? -value : value; }
 
 bool horizontal(Direction direction) { return direction == Direction::Left || direction == Direction::Right; }
 
-void collect(View* view, View* focused, std::vector<View*>& out) {
+// The first side rail shown under `view`, else null.
+View* findSideRail(View* view) {
     if (!view->visible) {
+        return nullptr;
+    }
+    if (view->sideRail) {
+        return view;
+    }
+    for (const auto& child : view->children()) {
+        if (View* rail = findSideRail(child.get())) {
+            return rail;
+        }
+    }
+    return nullptr;
+}
+
+// `rails`: whether a side rail that does not hold the focus is looked into (only for ← and →)
+void collect(View* view, View* focused, bool rails, std::vector<View*>& out) {
+    if (!view->visible || (!rails && view->sideRail && !view->isAncestorOf(focused))) {
         return;
     }
     if (view != focused && view->canFocus() && !view->isAncestorOf(focused)) {
         out.push_back(view);
     }
     for (const auto& child : view->children()) {
-        collect(child.get(), focused, out);
+        collect(child.get(), focused, rails, out);
     }
 }
 
@@ -112,7 +129,7 @@ bool FocusManager::move(Direction direction) {
         return false;
     }
     std::vector<View*> candidates;
-    collect(scope_, focused_, candidates);
+    collect(scope_, focused_, horizontal(direction), candidates);
     const Rect from = focused_->targetAbsoluteFrame();
     View* best = nullptr;
     float bestScore = std::numeric_limits<float>::max();
@@ -145,6 +162,11 @@ bool FocusManager::move(Direction direction) {
         }
     }
     if (best == nullptr) {
+        if (direction == Direction::Left || direction == Direction::Up) {
+            if (View* rail = findSideRail(scope_); rail != nullptr && !rail->isAncestorOf(focused_)) {
+                return focus(rail);
+            }
+        }
         return false;
     }
     View* target = best;

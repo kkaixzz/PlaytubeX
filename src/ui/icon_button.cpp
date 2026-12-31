@@ -517,6 +517,71 @@ void drawIconShape(NVGcontext* vg, Icon icon, float size, float strokePx, Color 
         nvgStrokeColor(vg, nvgColor(color));
         nvgStroke(vg);
         break;
+    case Icon::Shorts:
+        nvgBeginPath(vg);
+        nvgRoundedRect(vg, 6, 2.5f, 12, 19, 3);
+        nvgStrokeColor(vg, nvgColor(color));
+        nvgStroke(vg);
+        nvgBeginPath(vg);
+        nvgMoveTo(vg, 10, 9);
+        nvgLineTo(vg, 15, 12);
+        nvgLineTo(vg, 10, 15);
+        nvgClosePath(vg);
+        nvgFillColor(vg, nvgColor(color));
+        nvgFill(vg);
+        break;
+    case Icon::Music:
+        nvgBeginPath(vg);
+        nvgMoveTo(vg, 9, 17);
+        nvgLineTo(vg, 9, 5);
+        nvgLineTo(vg, 19, 3);
+        nvgLineTo(vg, 19, 15);
+        nvgStrokeColor(vg, nvgColor(color));
+        nvgStroke(vg);
+        nvgBeginPath(vg);
+        nvgCircle(vg, 6.5f, 17, 3);
+        nvgCircle(vg, 16.5f, 15, 3);
+        nvgFillColor(vg, nvgColor(color));
+        nvgFill(vg);
+        break;
+    case Icon::Subscriptions:
+        nvgBeginPath(vg);
+        nvgRoundedRect(vg, 3, 10, 18, 11, 2);
+        line(vg, 6, 6.5f, 18, 6.5f);
+        line(vg, 8.5f, 3, 15.5f, 3);
+        nvgStrokeColor(vg, nvgColor(color));
+        nvgStroke(vg);
+        nvgBeginPath(vg);
+        nvgMoveTo(vg, 10, 13);
+        nvgLineTo(vg, 15, 15.5f);
+        nvgLineTo(vg, 10, 18);
+        nvgClosePath(vg);
+        nvgFillColor(vg, nvgColor(color));
+        nvgFill(vg);
+        break;
+    case Icon::Library:
+        nvgBeginPath(vg);
+        line(vg, 4.5f, 4, 4.5f, 20);
+        line(vg, 9.5f, 4, 9.5f, 20);
+        line(vg, 14, 4.5f, 19.5f, 19.5f);
+        nvgStrokeColor(vg, nvgColor(color));
+        nvgStroke(vg);
+        break;
+    case Icon::Share:
+        nvgBeginPath(vg);
+        line(vg, 12, 3, 12, 15);
+        nvgMoveTo(vg, 7.5f, 7.5f);
+        nvgLineTo(vg, 12, 3);
+        nvgLineTo(vg, 16.5f, 7.5f);
+        nvgMoveTo(vg, 7, 11);
+        nvgLineTo(vg, 4.5f, 11);
+        nvgLineTo(vg, 4.5f, 20.5f);
+        nvgLineTo(vg, 19.5f, 20.5f);
+        nvgLineTo(vg, 19.5f, 11);
+        nvgLineTo(vg, 17, 11);
+        nvgStrokeColor(vg, nvgColor(color));
+        nvgStroke(vg);
+        break;
     case Icon::Search:
         nvgBeginPath(vg);
         nvgCircle(vg, 10.5f, 10.5f, 6.5f);

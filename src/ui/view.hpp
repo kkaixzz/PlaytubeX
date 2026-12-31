@@ -90,6 +90,9 @@ public:
     bool focusable = false;
     bool drawsOwnFocus = false;  // shows its focus itself: no focus ring around it
     bool rememberFocus = false;
+    // A menu down the left side of a screen: ← and ↑ reach it from content that has nothing that way, even when
+    // it is not in line with the focused view; ↓ / ↑ never jump into it from the content beside it.
+    bool sideRail = false;
     View* remembered = nullptr;  // last focused descendant (compared by address only)
     virtual bool canFocus() const { return focusable && visible; }
     virtual void onFocusChanged(bool focused) { (void)focused; }
