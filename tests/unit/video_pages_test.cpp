@@ -4,8 +4,10 @@
 #include <string>
 
 #include "app/shell/cards.hpp"
+#include "app/shell/nav_bar.hpp"
 #include "app/shell/video_pages.hpp"
 #include "support/shell_harness.hpp"
+#include "ui/theme.hpp"
 
 using namespace playtube;
 using namespace playtube::test;
@@ -129,19 +131,23 @@ TEST_CASE("video pages: a page for a replaced list is dropped; a failed page is 
 
 TEST_CASE("interface size: large by default, three cards a line; normal, four; the player's suggestions stay compact") {
     CHECK(app::largeCards());
+    const float gap = ui::theme().cardGap;
+    const float beside = 1920 - app::kSidebarWidth - 2 * ui::theme().spacingXxl;  // the page beside the sidebar
     const ui::Size large = app::videoCardSize();
-    CHECK(3 * large.width + 2 * ui::theme().cardGap <= 1920 - 2 * ui::theme().marginSide);
-    CHECK(4 * large.width + 3 * ui::theme().cardGap > 1920 - 2 * ui::theme().marginSide);
+    CHECK(3 * large.width + 2 * gap <= beside);
+    CHECK(4 * large.width + 3 * gap > beside);
     const ui::Size compact = app::videoCardSize(true);
     {
-        NormalCards normal;
+        NormalCards size;
         CHECK_FALSE(app::largeCards());
-        CHECK(app::videoCardSize().width == compact.width);
-        CHECK(app::videoCardSize().height == compact.height);
-        CHECK(4 * compact.width + 3 * ui::theme().cardGap <= 1920 - 2 * ui::theme().marginSide);
+        const ui::Size normal = app::videoCardSize();
+        CHECK(4 * normal.width + 3 * gap <= beside);
+        CHECK(large.width > normal.width);
+        CHECK(large.height > normal.height);
+        CHECK(app::videoCardSize(true).width == compact.width);  // over the video: no sidebar, no setting
+        CHECK(app::videoCardSize(true).height == compact.height);
     }
-    CHECK(large.width > compact.width);
-    CHECK(large.height > compact.height);
+    CHECK(4 * compact.width + 3 * gap <= 1920 - 2 * ui::theme().marginSide);
 }
 
 TEST_CASE("the home's topic rows keep the videos: no channel, no playlist") {

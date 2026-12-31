@@ -175,26 +175,21 @@ TEST_CASE("L1 and R1 go to the previous and the next tab, from anywhere on a tab
     step(Action::R1);
     CHECK(tab() == app::Tab::Search);
     CHECK(shell.application->depth() == 1);
-    step(Action::R1);
-    CHECK(tab() == app::Tab::Subscriptions);
-    step(Action::R1);
-    CHECK(tab() == app::Tab::Library);
-    step(Action::R1);
-    CHECK(tab() == app::Tab::Downloads);
-    step(Action::R1);
-    CHECK(tab() == app::Tab::Settings);
+    for (const app::Tab next : {app::Tab::Shorts, app::Tab::Music, app::Tab::Subscriptions, app::Tab::Library,
+                                app::Tab::Downloads, app::Tab::Settings}) {
+        CAPTURE(static_cast<int>(next));
+        step(Action::R1);
+        CHECK(tab() == next);
+    }
     ui::Screen* settings = shell.application->top();
     step(Action::R1);  // the last tab: nothing after it
     CHECK(shell.application->top() == settings);
-    step(Action::L1);
-    CHECK(tab() == app::Tab::Downloads);
-    step(Action::L1);
-    CHECK(tab() == app::Tab::Library);
-    step(Action::L1);
-    CHECK(tab() == app::Tab::Subscriptions);
-    step(Action::L1);
-    step(Action::L1);
-    CHECK(tab() == app::Tab::Home);
+    for (const app::Tab previous : {app::Tab::Downloads, app::Tab::Library, app::Tab::Subscriptions, app::Tab::Music,
+                                    app::Tab::Shorts, app::Tab::Search, app::Tab::Home}) {
+        CAPTURE(static_cast<int>(previous));
+        step(Action::L1);
+        CHECK(tab() == previous);
+    }
 }
 
 // L1 / R1 repeat when held (for the player's 10 s jumps): on the tabs a press is still one tab, however long

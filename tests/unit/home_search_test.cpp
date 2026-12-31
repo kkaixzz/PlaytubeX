@@ -572,11 +572,9 @@ youtube::Video emptyPlaylist(Shell& shell) {
 // the home, the focus on one of its cards
 ui::View* focusACard(Shell& shell) {
     open(shell, app::Tab::Home);
-    for (int i = 0; i < 4; ++i) {
+    shell.press(Action::Right);  // from the sidebar into the page
+    for (int i = 0; i < 4 && dynamic_cast<app::VideoCard*>(shell.application->focus().focused()) == nullptr; ++i) {
         shell.press(Action::Down);
-        if (dynamic_cast<app::VideoCard*>(shell.application->focus().focused()) != nullptr) {
-            break;
-        }
     }
     ui::View* card = shell.application->focus().focused();
     REQUIRE(dynamic_cast<app::VideoCard*>(card) != nullptr);

@@ -127,6 +127,8 @@ TEST_CASE("sidebar: Shorts hidden in the settings leaves no entry, and L1/R1 ski
 TEST_CASE("sidebar: ← from the content reaches the current entry, ↑ / ↓ go through them, → comes back") {
     Shell shell;
     openTabAndSettle(shell, app::Tab::Home);
+    CHECK(focusedName(shell) == "Home");  // the rows came at once: the focus is still on the sidebar
+    shell.press(Action::Right);
     ui::View* card = shell.application->focus().focused();
     REQUIRE(dynamic_cast<app::VideoCard*>(card) != nullptr);
     shell.press(Action::Left);

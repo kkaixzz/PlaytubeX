@@ -33,7 +33,7 @@ TEST_CASE("subscriptions and library signed out: an invitation that signs in and
     CHECK(shell.youtube.requestsTo("/youtubei/v1/browse").empty());
     open(shell, app::Tab::Library);
     CHECK(shows(*shell.application, ui::tr("library.local_empty")));
-    shell.press(Action::Down);  // from the tab to the invitation's button
+    shell.press(Action::Right);  // from the sidebar to the invitation's button
     shell.press(Action::Confirm);
     shell.frames(6 * 60);  // the code, then the first poll gives the tokens
     shell.frames(10);

@@ -35,7 +35,7 @@ NavTab::NavTab(ui::Icon icon, std::string text, bool current, std::function<void
     drawsOwnFocus = true;
     width = ui::SizeSpec::fill();
     height = ui::SizeSpec::fixed(kEntryHeight);
-    padding = {0, ui::theme().spacingL, 0, ui::theme().spacingS};
+    padding = {0, ui::theme().spacingM, 0, ui::theme().spacingS};  // room for the longest names
     gap = ui::theme().spacingM;
     cornerRadius = ui::theme().radius;
     crossAlign = ui::CrossAlign::Center;
