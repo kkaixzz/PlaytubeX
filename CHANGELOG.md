@@ -1,5 +1,42 @@
 # Changelog
 
+# Playtube X
+
+Playtube X is a modified fork of [Playtube](https://github.com/LowganDev/PlaytubePS4) by LowganDev. The changes made
+in the fork are listed in this first part. The entries under "Original Playtube" are the original project's.
+
+### 0.1.0-beta (2026-12-30), pre-release, based on Playtube 1.9.1
+
+Added
+
+- A labelled left sidebar in place of the top bar: Home, Search, Shorts, Music, Subscriptions, Library, Downloads,
+  your account or sign-in, and Settings at the bottom.
+- A new Home order. Signed in: recommendations, then a row of Shorts, then more videos. Signed out: the Shorts row
+  follows your first topic.
+- A basic Shorts section (a row of Shorts per Home topic) and a basic Music section (rows of music videos found by
+  search).
+- A "Liked videos" row in the Library when signed in.
+- Share a Short as a QR code.
+- The "Aurora" accent colour.
+
+Changed
+
+- The in-app updater checks the releases of this fork instead of the original project's.
+- Video cards are narrower, to fit beside the sidebar.
+
+Groundwork only, not usable in the app
+
+- Listing of local media folders (`src/app/media_files.hpp`) with unit tests. No screen uses it.
+
+Known issues
+
+- Four UI screenshot test suites differ from their reference images, so the CI run of this build is marked as failed
+  although the PS4 package was built. The memory check (linux-asan) was cancelled, so it gave no result.
+- The crash report QR code still opens a new issue on the original Playtube repository.
+- On the console the app still calls itself Playtube, version 1.9.1.
+
+# Original Playtube
+
 ## 1.9.1 (2026-12-28)
 
 ### Improvements

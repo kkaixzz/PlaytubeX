@@ -1,19 +1,18 @@
 name: Bug report
-description: Something in Playtube doesn't work as it should.
+description: Something in Playtube X doesn't work as it should.
 title: "[Bug] "
 labels: ["bug"]
 body:
   - type: markdown
     attributes:
       value: |
-        Thanks for reporting it. First, check that you have the latest Playtube: Settings > About > Software update. The bug may already be fixed.
-        If Playtube closed and offered to report the crash with a QR code, use that instead: it fills in what's needed.
+        Thanks for reporting it. First, check the Releases page for a newer Playtube X build.
+        The crash report QR code in the app still opens the original project: please report Playtube X crashes here instead.
   - type: input
     id: version
     attributes:
-      label: Playtube version
-      description: Settings > About > Version
-      placeholder: "1.9.1"
+      label: Playtube X release
+      placeholder: "v0.1.0-beta"
     validations:
       required: true
   - type: textarea
@@ -43,8 +42,8 @@ body:
   - type: input
     id: console
     attributes:
-      label: Console model and firmware
-      placeholder: "PS4 Slim, 9.00"
+      label: Console model, firmware and GoldHEN version
+      placeholder: "PS4 Slim, 9.00, GoldHEN 2.4"
   - type: textarea
     id: media
     attributes:

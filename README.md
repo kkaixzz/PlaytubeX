@@ -1,6 +1,6 @@
 <h1 align="center">Playtube X</h1>
 
-<p align="center">A PlayStation 4 entertainment hub for consoles running homebrew (GoldHEN).<br>
+<p align="center">A YouTube client for PlayStation 4 consoles running homebrew (GoldHEN).<br>
 A modified fork of <a href="https://github.com/LowganDev/PlaytubePS4">Playtube</a> by LowganDev.</p>
 
 <p align="center">
@@ -8,82 +8,122 @@ A modified fork of <a href="https://github.com/LowganDev/PlaytubePS4">Playtube</
   <a href="LICENSE"><img alt="Licence GPL-3.0" src="https://img.shields.io/badge/licence-GPL--3.0-blue"></a>
 </p>
 
-## This is a modified version
+> **Beta / test build.** Playtube X is early software. Its owner has tried start, sign-in and playback on a PS4. It has
+> not been tested on every firmware version or console model. Expect bugs, back up your data first, and use it at your
+> own risk.
+
+> **It replaces Playtube.** Playtube X uses the same title ID as Playtube (`PLTB00000`), so installing it overwrites
+> Playtube and shares its data.
+
+**Download:** [Releases](https://github.com/kkaixzz/PlaytubeX/releases)
+
+## What this is
 
 Playtube X is based on [Playtube 1.9.1](https://github.com/LowganDev/PlaytubePS4) (commit `c3e11f3`), written by
 [LowganDev](https://github.com/LowganDev) and published under the GNU General Public License v3.0. It has been modified
-since 30 December 2026. It is not the original app, it is not supported by its author, and it is not affiliated with
-Google, YouTube or Sony. Please do not report Playtube X problems to the original project.
+since 30 December 2026. It is not the original app and it is not supported by its author. Please do not report
+Playtube X problems to the original project.
 
-Plans and design notes: [docs/INSPECTION.md](docs/INSPECTION.md) and [docs/ROADMAP.md](docs/ROADMAP.md).
+## What is new in Playtube X
 
-## Features (from Playtube)
+- **Left sidebar** instead of the top bar: Home, Search, Shorts, Music, Subscriptions, Library, Downloads, your account
+  or sign-in, and Settings.
+- **New Home order:** when signed in, recommendations, then a row of Shorts, then more videos.
+- **Basic Shorts and Music sections:** simple rows of videos (Shorts by Home topic, music found by search). They are
+  not dedicated screens yet.
+- **Liked videos** row in the Library (signed in).
+- **Share a Short** as a QR code.
+- **Aurora** accent colour.
+- The in-app updater looks at this repository instead of the original one.
+- **Local media groundwork only:** code that lists media files in a folder, with unit tests. Nothing in the app uses it,
+  so you cannot play your own files.
 
-- **No ads, no sponsors:** [SponsorBlock](https://sponsor.ajay.app) skips sponsors, self-promotion, reminders,
-  intros and outros.
-- **Made for the controller:** a home by topics with a row of Shorts, a smooth interface at 60 frames a second,
-  its buttons always shown on screen.
-- **Your TV's remote:** with HDMI-CEC, the app answers the TV's remote, no controller needed (turn on "Enable
-  HDMI Device Link" in the PS4's settings).
-- **Playback up to 1080p and live streams,** with chapters (L2 / R2 jump between them), a picture of where you
-  land while seeking, the time the video ends, the volume, the picture's size and subtitles of the size you like.
-- **Shorts** played upright, ↑ / ↓ to the next one.
-- **Picks up where you left off:** a red bar under the videos you started, a queue (△ on any video) played before
-  the next suggestion.
-- **Downloads:** keep a video on the console and watch it later, even without a connection, sorted into groups and
-  searchable (the Downloads tab).
-- **Pre-load** (off by default): the video is read ahead onto the console's disk, for a connection that cannot
-  keep up.
-- **Your account, if you want it:** sign in with a code on your phone for your recommendations, subscriptions,
-  history, watch later and playlists; like, subscribe, save; what you watch goes into your YouTube history (a
-  setting turns it off).
-- **Or no account at all:** follow channels and keep a history on the console only, tied to no Google account.
-- **Subscriptions:** a row of your channels at the top, those with the newest videos first, then their latest videos,
-  with a dot on what is new.
-- **Live chat** beside a live stream, and **comments** beside a video, with dislike counts from
-  [Return YouTube Dislike](https://returnyoutubedislike.com).
-- **Shorts only when you want them:** a setting hides them everywhere but in search.
-- **[DeArrow](https://dearrow.ajay.app):** an option (off by default) that replaces the (often clickbait) thumbnails
-  and titles with the ones its community chose.
-- **For the whole household:** one profile per PS4 account, 15 languages, an accent colour of your choice, a
-  clock as the screensaver.
+See the [changelog](CHANGELOG.md).
 
-The screenshots below are from the original Playtube's Linux build.
+## Features inherited from Playtube
 
-![Home](images/screens/home.jpg)
+- No ads. [SponsorBlock](https://sponsor.ajay.app) skips sponsors, self-promotion, reminders, intros and outros.
+- Controller navigation, and the TV remote over HDMI-CEC (turn on "Enable HDMI Device Link" in the PS4 settings).
+- Playback up to 1080p and live streams, chapters, seek previews, playback speed and subtitle size.
+- Upright Shorts player.
+- Resume where you left off, and a queue.
+- Downloads with groups and search, to watch later without a connection. Pre-load (off by default).
+- Optional sign-in with a code on your phone: recommendations, subscriptions, history, watch later, playlists, like,
+  subscribe and save.
+- Or no account: follow channels and keep a history on the console only.
+- Live chat, comments, and dislike counts from [Return YouTube Dislike](https://returnyoutubedislike.com).
+- A setting to hide Shorts, optional [DeArrow](https://dearrow.ajay.app) titles and thumbnails.
+- One profile per PS4 account, 15 languages, accent colours, a clock screensaver.
 
-![V2F's channel](images/screens/channel.jpg)
+## Roadmap (NOT built yet)
 
-![Downloads](images/screens/downloads.jpg)
+None of the following exists today. No dates are promised.
 
-![Settings](images/screens/settings.jpg)
+- Dedicated Shorts and Music screens (now playing, artists, albums, audio only).
+- Playing your own local or USB media.
+- Reorganized Settings.
+- Phone remote.
+- More Home customization, beyond the existing choice and order of rows.
+- Profile changes (profile picker, settings per profile).
 
-## Requirements
+Design notes: [docs/INSPECTION.md](docs/INSPECTION.md) and [docs/ROADMAP.md](docs/ROADMAP.md).
 
-- A PS4 with GoldHEN (the app is a homebrew package; the console's firmware and saves are not touched).
+## Known issues
 
-## Getting the package
+- Four UI screenshot test suites differ from their reference images, so the CI run of the beta build is marked as
+  failed although the PS4 package was built. The memory check (ASan) was cancelled, so it gave no result.
+- The crash report QR code still opens a new issue on the **original** project. Please do not submit it there: open an
+  issue here and copy the details into it.
+- On the console the app is still called Playtube and shows version 1.9.1.
+- The in-app updater only offers a version number higher than the installed one, so get new betas from the Releases
+  page.
 
-No release of Playtube X has been published. The package is built by GitHub Actions: open the repository's
-**Actions** tab, pick a successful `ci` run of the `dev` branch and download the `playtube-ps4` artifact (a zip that
-holds the `.pkg`).
+## Install
 
-1. Unzip it, copy the `.pkg` to the console (USB drive or FTP) and install it from GoldHEN → Debug Settings →
-   Package Installer.
-2. Start it from the home screen.
+You need a PS4 already running GoldHEN.
 
-Before installing: back up your saves and settings, never power off the console while a package is installing,
-and prefer external storage for testing builds.
+1. **Back up your data first.** This replaces Playtube (same title ID) and shares its data.
+2. Download the zip from [Releases](https://github.com/kkaixzz/PlaytubeX/releases) and unzip it. Inside is the `.pkg`.
+3. Copy the `.pkg` to the console (USB drive or FTP).
+4. Install it from GoldHEN, Debug Settings, Package Installer.
+5. Start it from the home screen.
 
-## Building
+Do not power off the console while a package is installing.
 
-Linux (development): `cmake --preset linux-debug && cmake --build --preset linux-debug`, then
-`ctest --preset linux-debug` for the tests.
-PS4 package: `scripts/build-ps4.sh` (Docker, with the open-source OpenOrbis toolchain and the PS4 libraries of the
-upstream project's `deps` release).
+## Build from source
 
-## Licence and source
+Linux (development and tests), on Ubuntu 24.04:
 
-Playtube X, like Playtube, is free software under the GNU General Public License v3.0 (see [LICENSE](LICENSE)). The
-original work is by LowganDev and its contributors. It is built with third-party components under their own licences,
-listed in [THIRD_PARTY_LICENSES](THIRD_PARTY_LICENSES).
+```sh
+sudo apt-get install clang cmake pkg-config libsdl2-dev libgles-dev libegl-dev mesa-utils \
+  libcurl4-openssl-dev libssl-dev libmpv-dev xvfb
+cmake --preset linux-debug
+cmake --build --preset linux-debug
+ctest --preset linux-debug
+```
+
+PS4 package (needs Docker):
+
+```sh
+scripts/build-ps4.sh
+```
+
+It uses the open-source OpenOrbis toolchain and the PS4 libraries of the original project's `deps` release. The package
+is written to `dist/`.
+
+## Reporting bugs
+
+Open an [issue](https://github.com/kkaixzz/PlaytubeX/issues) with your console model, firmware, GoldHEN version, whether
+you are signed in, the steps to reproduce, and a photo if it helps. Never post passwords, sign-in codes or account
+details.
+
+## Licence, credits and disclaimer
+
+Playtube X is a fork of [LowganDev/PlaytubePS4](https://github.com/LowganDev/PlaytubePS4) and, like it, is free
+software under the GNU General Public License v3.0 (see [LICENSE](LICENSE)). The original work is by LowganDev and its
+contributors, and their attribution and licence are kept. Third-party components keep their own licences, listed in
+[THIRD_PARTY_LICENSES](THIRD_PARTY_LICENSES).
+
+This project is not affiliated with, endorsed by or supported by Sony, Google or YouTube. All trademarks belong to their
+owners. It does not host or distribute any copyrighted content: it is a client, and what you watch comes from YouTube.
+You are responsible for how you use it.
