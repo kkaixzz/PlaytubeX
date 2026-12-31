@@ -43,6 +43,7 @@ public:
 
 protected:
     virtual void addRows() = 0;
+    std::size_t rowCount() const { return rowsData_.size(); }  // the rows added so far
     void addRow(const std::string& title, First first, Fetch more) {
         auto* list = addVideoRow(*rows_, title);
         Row row;
@@ -312,7 +313,7 @@ private:
                 if (signedIn && row.on) {
                     addKeptRow(ui::tr("home.recommended"), "home/forYou", signedInFeed(session_, "FEwhat_to_watch"),
                                signedInFeedMore(session_));
-                    const std::size_t recommended = rowsData_.size() - 1;
+                    const std::size_t recommended = rowCount() - 1;
                     if (shorts) {
                         addShortsRow(ui::tr("video.short"), shortsTopic);
                         shortsAdded = true;
