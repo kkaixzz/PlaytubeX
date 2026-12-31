@@ -42,6 +42,7 @@
 #include "ui/icon_button.hpp"
 #include "ui/image_view.hpp"
 #include "ui/label.hpp"
+#include "ui/qr_view.hpp"
 #include "ui/sprites.hpp"
 #include "ui/theme.hpp"
 #include "ui/video_source.hpp"
@@ -540,6 +541,9 @@ private:
         dislikeIcon_ = icon(left, ui::Icon::Dislike, ui::tr("player.dislike"), [this] { rate(false); });
         chatIcon_ = icon(left, ui::Icon::LiveChat, ui::tr("player.live_chat"), [this] { openLiveChat(); });
         commentsIcon_ = icon(left, ui::Icon::Comments, ui::tr("player.comments"), [this] { openComments(); });
+        if (shorts_) {
+            shareIcon_ = icon(left, ui::Icon::Share, ui::tr("player.share"), [this] { share(); });
+        }
         descriptionIcon_ =
             icon(left, ui::Icon::Description, ui::tr("player.description"), [this] { openDescription(); });
         saveIcon_ = icon(left, ui::Icon::Save, ui::tr("player.save"), [this] { save(); });
@@ -928,6 +932,7 @@ private:
                 }
                 state_->rating = wanted;
                 userRated_ = true;
+                session_.dropKept("library/VLLL");  // the Library's liked videos are asked again
                 refreshActions();
             });
     }
@@ -1381,6 +1386,45 @@ private:
         video.durationText = video.durationSeconds > 0 ? clockText(video.durationSeconds) : std::string();
         video.isShort = shorts_;
         session_.rememberWatched(video);
+    }
+
+    // The Short's address as a QR code to scan with a phone (the console has no share sheet).
+    void share() {
+        const ui::Theme& t = ui::theme();
+        const std::string link = "https://www.youtube.com/shorts/" + videoId_;
+        auto overlay = std::make_unique<ui::Stack>();
+        overlay->width = ui::SizeSpec::fill();
+        overlay->height = ui::SizeSpec::fill();
+        overlay->background = t.scrim;
+        overlay->horizontal = ui::CrossAlign::Center;
+        overlay->vertical = ui::CrossAlign::Center;
+        overlay->name = "share dialog";
+        auto* card = overlay->add<ui::Box>(ui::Axis::Column);
+        card->width = ui::SizeSpec::fixed(820);
+        card->padding = ui::Insets::all(t.spacingXl);
+        card->gap = t.spacingL;
+        card->background = t.surfaceRaised;
+        card->cornerRadius = t.radius;
+        card->crossAlign = ui::CrossAlign::Center;
+        card->add<ui::Label>(ui::tr("player.share"), ui::FontStyle{t.fontHeading, ui::FontWeight::SemiBold});
+        auto* how = card->add<ui::Label>(ui::tr("share.scan"), ui::FontStyle{t.fontBody, ui::FontWeight::Regular});
+        how->width = ui::SizeSpec::fill();
+        how->maxLines = 0;
+        how->align = ui::TextAlign::Center;
+        how->color = t.textSecondary;
+        card->add<ui::QrView>(link, 360.0f);
+        card->add<ui::Label>(link, ui::FontStyle{t.fontSmall, ui::FontWeight::Regular})->color = t.textSecondary;
+        const auto close = [] {
+            if (ui::Application* app = ui::Application::current()) {
+                app->closeModal();
+            }
+        };
+        card->add<ui::Button>(ui::tr("ui.close"), close)->width = ui::SizeSpec::fixed(320);
+        overlay->bind(platform::Action::Back, ui::tr("ui.back"), [close] {
+            close();
+            return true;
+        });
+        showModal(shareIcon_, std::move(overlay));
     }
 
     void openChannelHere() {
@@ -2427,6 +2471,7 @@ private:
     ui::IconButton* dislikeIcon_ = nullptr;
     ui::IconButton* chatIcon_ = nullptr;
     ui::IconButton* commentsIcon_ = nullptr;
+    ui::IconButton* shareIcon_ = nullptr;  // on a Short only
     ui::IconButton* descriptionIcon_ = nullptr;
     ui::IconButton* saveIcon_ = nullptr;
     ui::IconButton* downloadIcon_ = nullptr;

@@ -22,6 +22,7 @@
 #include "app/shell/trickplay_preview.hpp"
 #include "core/data_dir.hpp"
 #include "platform/events.hpp"
+#include "ui/qr_view.hpp"
 #include "ui/list.hpp"
 #include "support/shell_harness.hpp"
 #include "ui/image_view.hpp"
@@ -596,6 +597,25 @@ TEST_CASE("player: Shorts keep ↑ / ↓ for the next Short; △ reaches the row
     shell.press(Action::Menu);
     CHECK(focusedIcon(shell) == nullptr);
     CHECK(shell.application->videoSource() != nullptr);
+}
+
+TEST_CASE("player: Share on a Short shows its address as a QR code; ◯ goes back") {
+    Shell shell;
+    shell.youtube.servePlayableMedia();
+    shell.youtube.setPlayer("VISIONOS", shell.youtube.playerReply({137, 140}));
+    youtube::Video only;
+    only.id = "dQw4w9WgXcQ";
+    only.isShort = true;
+    app::openShorts(shell.session, std::make_shared<const std::vector<youtube::Video>>(1, only), 0);
+    shell.frames(10);
+    shell.press(Action::Options);
+    pressAnywhere(shell, "Share");
+    REQUIRE(shell.application->hasModal());
+    CHECK(shows(*shell.application, "https://www.youtube.com/shorts/dQw4w9WgXcQ"));
+    CHECK(findView<ui::QrView>(shell.application->root()) != nullptr);
+    shell.press(Action::Back);
+    shell.frames(3);
+    CHECK_FALSE(shell.application->hasModal());
 }
 
 TEST_CASE("player: OPTIONS puts the focus on the row and takes it back, as △ does") {
