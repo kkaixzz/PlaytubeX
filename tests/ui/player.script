@@ -2,8 +2,7 @@
 # again; Lecture: tests pause on the first picture), then on its last icon (Paramètres, its name kept on screen), the Paramètres panel (◯ goes back to its
 # icon), the comments panel and a comment's replies (◯ goes back to Commentaires, ◯ leaves the row, ◯ the player)
 wait 20
-press Down
-press Down
+press Right
 press Confirm
 wait 30
 screenshot player

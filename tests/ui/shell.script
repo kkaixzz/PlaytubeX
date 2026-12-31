@@ -3,7 +3,7 @@
 # the licences and the copyright notices
 wait 20
 screenshot home
-press Down
+press Right
 wait 10
 screenshot home_focus
 press Up

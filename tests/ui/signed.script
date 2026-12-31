@@ -25,6 +25,7 @@ press Down
 press Confirm
 wait 15
 screenshot signed_library
+press Right
 press Down
 press Down
 press Down
